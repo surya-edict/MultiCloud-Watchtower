@@ -6,9 +6,12 @@ services:
     env_file:
       - ${ENV_FILE:-.env.example}
     depends_on:
-      - influxdb
-      - redis
-      - grafana
+      influxdb:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      grafana:
+        condition: service_started
     volumes:
       - ./:/app
       - ./credentials:/app/credentials
@@ -28,6 +31,12 @@ services:
       DOCKER_INFLUXDB_INIT_ADMIN_TOKEN: ${INFLUXDB_TOKEN:-change-me}
     volumes:
       - influxdb_data:/var/lib/influxdb2
+    healthcheck:
+      test: ["CMD", "influx", "ping", "--host", "http://localhost:8086"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 20s
 
   redis:
     image: redis:7-alpine
@@ -36,6 +45,11 @@ services:
       - "6379:6379"
     volumes:
       - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
   grafana:
     image: grafana/grafana:11.1.0
