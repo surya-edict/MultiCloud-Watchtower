@@ -41,7 +41,6 @@ credentials/*
 
 # Local artifacts / exports
 *.pdf
-*.html
 
 # OS / editor junk
 .vscode/
