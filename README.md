@@ -199,6 +199,8 @@ Deploy the storage and presentation layers using Docker Compose. This will spin 
 docker-compose up -d
 ```
 
+> **Note:** When these variables are not set in your shell or `.env`, `docker-compose.yml` falls back to local-only default credentials: `admin` / `adminadmin` and the token `change-me` for InfluxDB, and `admin` / `admin` for Grafana. Set `INFLUXDB_ADMIN_USER`, `INFLUXDB_ADMIN_PASSWORD`, `INFLUXDB_TOKEN`, `GRAFANA_ADMIN_USER`, and `GRAFANA_ADMIN_PASSWORD` before exposing the stack beyond your local machine.
+
 ### 5.4. Pipeline Execution
 Install the required Python dependencies and trigger the initial data sync:
 ```bash
